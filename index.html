@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أبو حمادة 🎂</title>
+  <meta property="og:title" content="أبو حمادة الغالي — 24 سنة 🎂" />
+  <meta property="og:description" content="افتح وشوف المفاجأة يا أبو حمادة 😂🔥" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a10;
+      --surface: #121624;
+      --hit-surface: #1f1019;
+      --new-surface: #101926;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --rose: #f43f5e;
+      --emerald: #34d399;
+      --sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 48%),
+        radial-gradient(circle at 85% 35%, rgba(244, 63, 94, 0.1), transparent 42%),
+        radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 0 16px 90px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--emerald));
+      z-index: 1000;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 8px 36px;
+      position: relative;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .orbit-photo {
+      position: absolute;
+      width: clamp(68px, 16vw, 96px);
+      height: clamp(68px, 16vw, 96px);
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 18px;
+      border: 2.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      transform: rotate(var(--rot, 0deg));
+      animation: floatSoft 4.8s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      pointer-events: auto;
+      cursor: zoom-in;
+    }
+
+    .orbit-sticker {
+      position: absolute;
+      font-size: clamp(26px, 6vw, 40px);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+      user-select: none;
+      transform: rotate(var(--rot, 0deg));
+      animation: floatSoft 4.2s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-9px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(18, 22, 36, 0.9), rgba(11, 14, 24, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 30px;
+      padding: 40px 24px 34px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      margin-bottom: 16px;
+    }
+
+    .hero-center h1 {
+      font-size: clamp(32px, 8vw, 46px);
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .hero-center h1 .highlight {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(22px, 5.5vw, 30px);
+      background: linear-gradient(95deg, #fbbf24, #fb7185);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      line-height: 1.85;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .scroll-cue {
+      position: relative;
+      z-index: 3;
+      margin-top: 26px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      animation: bounceCue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+
+    .stage {
+      min-height: 86svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 0;
+      position: relative;
+    }
+
+    .stage.compact {
+      min-height: auto;
+      padding: 18px 0;
+    }
+
+    .stage-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .decor-sticker {
+      position: absolute;
+      font-size: clamp(24px, 5vw, 38px);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      user-select: none;
+      transform: rotate(var(--rot, 0deg));
+      opacity: 0.85;
+    }
+
+    .section-divider {
+      text-align: center;
+      padding: 54px 16px 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .divider-card {
+      background: linear-gradient(155deg, rgba(16, 31, 46, 0.94), rgba(17, 21, 35, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-top: 3px solid var(--sky);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+    }
+
+    .divider-card .pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .divider-card h2 {
+      font-size: clamp(24px, 6vw, 31px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .divider-card p {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      line-height: 1.85;
+    }
+
+    .card {
+      --card-color: #f43f5e;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--card-color);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .card.hit {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card.slap-card {
+      background: linear-gradient(180deg, var(--hit-surface), var(--surface));
+      border-color: rgba(244, 63, 94, 0.36);
+      border-top: 3px solid var(--rose);
+    }
+
+    .card.slap-card.hit {
+      animation: punchIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card.guide-card {
+      background: linear-gradient(180deg, var(--new-surface), var(--surface));
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+
+    @keyframes punchIn {
+      0% { opacity: 0; transform: scale(1.08) translateY(28px); }
+      62% { opacity: 1; transform: scale(0.985) translateY(0); }
+      78% { transform: translateX(-5px); }
+      90% { transform: translateX(5px); }
+      100% { opacity: 1; transform: scale(1) translateX(0); }
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .card.slap-card .step-label {
+      color: #fda4af;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card.slap-card .tag {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.42);
+      color: #ffe4e6;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3.6;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #090c14;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-frame.contain-mode img {
+      object-fit: contain;
+      background: #06080f;
+    }
+
+    .photo-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .photo-duo .photo-frame {
+      aspect-ratio: 3 / 3.6;
+      margin-bottom: 0;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(8, 10, 16, 0.8);
+      backdrop-filter: blur(6px);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .card h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .card.slap-card h2 {
+      color: #ffe4e6;
+    }
+
+    .card p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #cbd5e1;
+    }
+
+    .quote {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(236, 72, 153, 0.1);
+      border-right: 3px solid var(--card-color);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fbcfe8;
+    }
+
+    .side-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.08);
+      border-right: 3px solid var(--gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .finale-card {
+      width: 100%;
+      background: linear-gradient(160deg, #0f2922, #0d1b2a);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      border-top: 3px solid var(--emerald);
+      border-radius: 28px;
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .finale-card.hit {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .candle-avatar {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.32);
+      cursor: zoom-in;
+    }
+
+    .candle-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wish-text {
+      margin: 0 auto 22px;
+      font-size: 16px;
+      line-height: 1.95;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .age {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .finale-card h2 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .finale-card .sub {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #a7f3d0;
+      margin-bottom: 20px;
+    }
+
+    .btn-celebrate {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #052e16;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(52, 211, 153, 0.32);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-celebrate:active {
+      transform: scale(0.96);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 6, 12, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-box {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lb-box img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      object-fit: contain;
+    }
+
+    .lb-cap {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1500;
+    }
+
+    @media (max-width: 520px) {
+      .hero-center {
+        padding: 32px 18px 28px;
+      }
+      .orbit-photo {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .card h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <audio id="bgMusic" src="HUDA EL MUFTI.mp3" preload="auto" playsinline></audio>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="hero-orbit">
+        <img src="FB_IMG_1732438252550.jpg" alt="أبو حمادة وهو صغير" class="orbit-photo zoomable" data-caption="البدايات قبل ما يعرف يعني إيه حب 😂" style="top: 4%; right: 2%; --rot: 10deg; --delay: 0s;" />
+        <img src="PXL_20250310_145210831.jpg" alt="بالنضارة" class="orbit-photo zoomable" data-caption="الشبح أبو حمادة 🕶️" style="top: 6%; left: 3%; --rot: -11deg; --delay: 0.7s;" />
+        <img src="PXL_20240413_161519723.jpg" alt="سيلفي مضحك" class="orbit-photo zoomable" data-caption="أحلى زاوية سيلفي في مصر 😂" style="bottom: 10%; right: 2%; --rot: -8deg; --delay: 1.2s;" />
+        <img src="PXL_20251009_145026706.jpg" alt="وش الاستغراب" class="orbit-photo zoomable" data-caption="نظرة: أنا عملت إيه في حياتي؟" style="bottom: 8%; left: 3%; --rot: 9deg; --delay: 0.4s;" />
+
+        <span class="orbit-sticker" style="top: 17%; right: 24%; --rot: -14deg; --delay: 0.3s;">😂</span>
+        <span class="orbit-sticker" style="top: 16%; left: 24%; --rot: 15deg; --delay: 1s;">🔥</span>
+        <span class="orbit-sticker" style="bottom: 19%; right: 24%; --rot: 12deg; --delay: 0.6s;">💘</span>
+        <span class="orbit-sticker" style="bottom: 18%; left: 24%; --rot: -12deg; --delay: 1.4s;">🎂</span>
+      </div>
+
+      <div class="hero-center">
+        <span class="pill">كرفتلي عشان زنجي علشان زنجي </span>
+        <h1>
+          أبو حمادة الغالي
+          <span class="highlight">اللي كل فترة بيحب من تاني </span>
+        </h1>
+        <p class="hero-sub">
+         هتظبط بس الصبر الخير جاي بس الصر 
+        </p>
+      </div>
+
+      <div class="scroll-cue">مراحل الحب الاربعه</div>
+    </section>
+
+
+   
+
+    <!-- ================= فترة 1: أم حمادة ================= -->
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; left: 2%; --rot: -12deg;">😭</span>
+        <span class="decor-sticker" style="bottom: 4%; right: 2%; --rot: 14deg;">😂</span>
+      </div>
+      <article class="card reveal" style="--card-color: #f43f5e;">
+        <div class="card-head">
+          <span class="step-label">الحب الأول اسماك سمير</span>
+          <span class="tag">أم حمادة</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="فترة أم حمادة — داخل عامل فيها التقيل">
+          <img src="PXL_20240622_161912522.PORTRAIT.jpg" alt="فترة أم حمادة" />
+        </div>
+        <h2>فترة أم حمادة</h2>
+        <p>انا حبيتك وجرحتيني انا خونتك لكن سبتيني </p>
+      </article>
+    </section>
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 5%; right: 2%; --rot: 15deg;">💍</span>
+        <span class="decor-sticker" style="bottom: 5%; left: 2%; --rot: -10deg;">😭</span>
+      </div>
+      <article class="card slap-card reveal">
+        <div class="card-head">
+          <span class="step-label">اول نطرة </span>
+          <span class="tag">اتجوزت</span>
+        </div>
+        <div class="photo-frame contain-mode zoomable" data-caption="أنا ومين؟">
+          <img src="FB_IMG_1731158400773.jpg" alt="ضربة أم حمادة" />
+        </div>
+        <h2>أم حمادة اتجوزت!</h2>
+        <p>يلا اهي ذكريات ما بلاش من تحت يا حوده حرانه لابس البرمود</p>
+      </article>
+    </section>
+
+    <!-- ================= فترة 2: الإكساية ================= -->
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; right: 2%; --rot: 12deg;">💘</span>
+        <span class="decor-sticker" style="bottom: 4%; left: 2%; --rot: -14deg;">😘</span>
+      </div>
+      <article class="card reveal" style="--card-color: #ec4899;">
+        <div class="card-head">
+          <span class="step-label"> الحب الحب</span>
+          <span class="tag">الإكساية</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="القلب شغال فول أوبشن وقلوب على المناديل">
+          <img src="PXL_20260226_222344650.jpg" alt="فترة الإكساية" />
+        </div>
+        <h2>فترة الإكساية</h2>
+        <p> ياما حبينا ناس واتبعبصنا وياريتنا ما ليهم عرصنا شراميط في الطين دفنو راسنا </p>
+        <div class="quote">"عشان بيحبني هعمل في أمه اللي أنا عايزاه"</div>
+      </article>
+    </section>
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 5%; left: 2%; --rot: -12deg;">😭</span>
+        <span class="decor-sticker" style="bottom: 5%; right: 2%; --rot: 13deg;">🥶</span>
+      </div>
+      <article class="card slap-card reveal">
+        <div class="card-head">
+          <span class="step-label"> تاني برضو </span>
+          <span class="tag">  😭😭😭😭😭😭😭😭😭😭😭 </span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="بطانية Best Wishes بعد صدمة الإكساية">
+          <img src="COLOR_POP.jpg" alt="ضربة الإكساية" />
+        </div>
+        <h2>الإكساية اتخطبت يا عيني!</h2>
+        <p>اختفت اختفت تاني اصل مينفعش تختفي طب ظهرت ليه طالما عايزه تختفي</p>
+      </article>
+    </section>
+
+    <!-- ================= فترة 3: أوفيشيال (مع قصة صورة النيون!) ================= -->
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; left: 2%; --rot: 11deg;">😂</span>
+        <span class="decor-sticker" style="bottom: 4%; right: 2%; --rot: -12deg;">🚨</span>
+      </div>
+      <article class="card reveal" style="--card-color: #a855f7;">
+        <div class="card-head">
+          <span class="step-label">شلمندي</span>
+          <span class="tag">أوفيشيال</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="قعدة النيون وقت ما أوفيشيال عدّت وفضلت تضحك 😂">
+          <img src="PXL_20241004_183726910.MP.jpg" alt="صورة النيون وفترة أوفيشيال" />
+        </div>
+        <h2>الاوفي الصغير ابو قلب كبير </h2>
+        <p>
+           قولتله يا صدقني يا توته طيزك احلى حدوته قولتله اعمل حركات خولنه تطلع عضلات بهبتله صدقته
+        </p>
+        <div class="side-note">
+          دي لما شوفتها وقولتله صدقني يا مستر طيزك احلى من الشستر 
+        </div>
+      </article>
+    </section>
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 5%; right: 2%; --rot: -13deg;">😂</span>
+        <span class="decor-sticker" style="bottom: 5%; left: 2%; --rot: 10deg;">💍</span>
+      </div>
+      <article class="card slap-card reveal">
+        <div class="card-head">
+          <span class="step-label">عندي احساس وحش</span>
+          <span class="tag">المصير المحتوم</span>
+        </div>
+        <div class="photo-frame contain-mode zoomable" data-caption="الضحكة لما تعرف إنك هتتجوز أوفيشيال في الآخر">
+          <img src="FB_IMG_1727010069392.jpg" alt="ضربة أوفيشيال" />
+        </div>
+        <h2>أنت هتتجوزها في الآخر!</h2>
+        <p>مهما نهرب منها ونقول لأ... بحظك ده شكلك في الآخر هتلبس فيها وتتجوزها 😂</p>
+      </article>
+    </section>
+
+    <!-- ================= فترة 4: التالتة (القبطان) ================= -->
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; right: 2%; --rot: 14deg;">⚓</span>
+        <span class="decor-sticker" style="bottom: 4%; left: 2%; --rot: -11deg;">🚢</span>
+      </div>
+      <article class="card reveal" style="--card-color: #38bdf8;">
+        <div class="card-head">
+          <span class="step-label">القبطان  </span>
+          <span class="tag">ما طولتش دي </span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="واقف مستنيها ترسي على بر">
+          <img src="PXL_20240927_152652984.jpg" alt="فترة القبطان" />
+        </div>
+        <h2>فترة التالتة</h2>
+        <p>كنت مستنيها ترسي على بر... بس واضح إن القبطان كان أسرع منك في الملاحة.</p>
+      </article>
+    </section>
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 5%; left: 2%; --rot: -13deg;">🧭</span>
+        <span class="decor-sticker" style="bottom: 5%; right: 2%; --rot: 12deg;">😭</span>
+      </div>
+      <article class="card slap-card reveal">
+        <div class="card-head">
+          <span class="step-label">مش نصيبك</span>
+          <span class="tag"> ما راحتش بعيد في بيتها برضو</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="قعدة الاكتئاب تحت الشجرة بعد خبر القبطان">
+          <img src="PXL_20250917_101955636.jpg" alt="ضربة القبطان" />
+        </div>
+        <h2>شلمندي راح الامارات </h2>
+        <p> عادي مش احسن من اللي راح   </p>
+      </article>
+    </section>
+
+    <!-- ================= فترة 5: الكتكوت المقلبظ ================= -->
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; left: 2%; --rot: 11deg;">🐣</span>
+        <span class="decor-sticker" style="bottom: 4%; right: 2%; --rot: -13deg;">✨</span>
+      </div>
+      <article class="card reveal" style="--card-color: #fbbf24;">
+        <div class="card-head">
+          <span class="step-label">لا المرادي هتظبط</span>
+          <span class="tag">الكتكوت المقلبظ</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="داخل بتفاؤل كبير وابتسامة من الودن للودن">
+          <img src="PXL_20250303_214533656.jpg" alt="فترة الكتكوت المقلبظ" />
+        </div>
+        <h2> الكتكوت المقلبظ</h2>
+        <p> خلاص هنفرح وضحكت والدنيا ضحكت بس ليه يعني الروشين ملو البلد يا صاحبي </p>
+      </article>
+    </section>
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 5%; right: 2%; --rot: 14deg;">😭</span>
+        <span class="decor-sticker" style="bottom: 5%; left: 2%; --rot: -11deg;">😂</span>
+      </div>
+      <article class="card slap-card reveal">
+        <div class="card-head">
+          <span class="step-label">لا لا  جديده دي </span>
+          <span class="tag">  ملهاش فيك شكلها </span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="رجوع فوري لبطانية الطوارئ">
+          <img src="PXL_20241223_221519026.jpg" alt="ضربة الكتكوت المقلبظ" />
+        </div>
+        <h2>يا لك من عاهره لعينة احب ذلك </h2>
+      </article>
+    </section>
+
+
+    <!-- =========================================================
+         القسم الثاني: رسالة للجديدة اللي هتدخل حياته 💌
+         (المميزات والفضايح الحقيقية عشان تبقى داخلة على نور)
+    ========================================================== -->
+
+    <div class="section-divider">
+      <div class="divider-card reveal">
+        <span class="pill">دلوقتي بقا متاح اللي حابب يعرف تفاصيل</span>
+        <h2>اللعين اللي بيعمل واحد متين بيجيب كباب وسمين بيعمل ومش فارقة معاه مين بيدي شمال ويمين بيشقلب الحمام واقولك الكلام وبيحطه من قدام بكل دقة واهتمام   </h2>
+        <p>
+        </p>
+      </div>
+    </div>
+
+    <!-- 1. نقي وتقي ونضيف -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #34d399;">
+        <div class="card-head">
+          <span class="step-label"> الشخصية الاولى</span>
+          <span class="tag">الشيخ ابوحمادة</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="الشيخ أبو حمادة — نقي وتقي ونضيف">
+          <img src="PXL_20250328_012620775.jpg" alt="الشيخ أبو حمادة" />
+        </div>
+        <h2>الشخ ابوحمادة لو عندي بنت هجوزهاله</h2>
+        <p>زي ما انتو شايفين محتشم ومتبرقع وبيخطب في الناس بالباطل</p>
+      </article>
+    </section>
+
+    <!-- 2. الراجل المثقف -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #a855f7;">
+        <div class="card-head">
+          <span class="step-label"> مثقف </span>
+          <span class="tag">ثقافة واطلاع 📚</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="الراجل المثقف">
+          <img src="PXL_20240614_150403697.MP.jpg" alt="الراجل المثقف" />
+        </div>
+        <h2>الراجل المثقف</h2>
+        <p>قرا حاجات كتير قرا كتاب تحصين المسلم وبيقرا روايات كتير برضو بس ناسيها </p>
+      </article>
+    </section>
+
+    <!-- 3. بيشجع برشلونة، بيروح الجيم، ومدعي الوسامة -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #38bdf8;">
+        <div class="card-head">
+          <span class="step-label"> عامل فيها عامل فيها   </span>
+          <span class="tag">مدعي</span>
+        </div>
+        <div class="photo-duo">
+          <div class="photo-frame zoomable" data-caption="بيشجع برشلونة وبيروح الجيم ⚽">
+            <img src="PXL_20240819_033731751.PORTRAIT.jpg" alt="بيشجع برشلونة" />
+            <span class="photo-badge">برشلونة ⚽</span>
+          </div>
+          <div class="photo-frame zoomable" data-caption="مدّعي الوسامة وهو بيضحك 😂">
+            <img src="PXL_20240413_161519723.jpg" alt="مدعي الوسامة" />
+            <span class="photo-badge">مدّعي الوسامة 😂</span>
+          </div>
+        </div>
+        <h2>بيشجع برشلونة، بيروح الجيم، ومدّعي الوسامة</h2>
+        <p>بيشجع برشلونة مبيعرفش يلعب كورة فاكر نفسه بيعرف يلعب بيروح الجيم مفيش حاجه بيلعبها الا لما حط عليه فيها </p>
+      </article>
+    </section>
+
+    <!-- 4. Badboy وهو بيصبع -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #f43f5e;">
+        <div class="card-head">
+          <span class="step-label"> الشقي  </span>
+          <span class="tag">الشقي 🕶️</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="الـ Badboy وهو بيصبع 😂">
+          <img src="PXL_20240215_143606849.MP.jpg" alt="Badboy" />
+        </div>
+        <h2> شقي حبتين يعني عمل حاجات وسخه كتير وهوا صغير وهوا كبير برضو</h2>
+      </article>
+    </section>
+
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #f97316;">
+        <div class="card-head">
+          <span class="step-label"> فاكر لما </span>
+          <span class="tag">بتاع القوالح 🔥</span>
+        </div>
+        <div class="photo-duo">
+          <div class="photo-frame zoomable" data-caption="بيكسر قوالح الدرة وعامل فيها خبرة">
+            <img src="PXL_20240413_154928234.jpg" alt="بيكسر درة" />
+            <span class="photo-badge">القوالح 🌽</span>
+          </div>
+          <div class="photo-frame zoomable" data-caption="مولّع النار بالليل وعامل فيها أفشخ واحد">
+            <img src="PXL_20260403_195701772.jpg" alt="بيولع النار" />
+            <span class="photo-badge">التوليع 🔥</span>
+          </div>
+        </div>
+        <h2>احسن واحد بيولع في المنطقة</h2>
+        <p>
+          بس مش بيروق 
+        </p>
+      </article>
+    </section>
+
+    <!-- 6. بيلعب بلياردو بس مبيعرفش يلعب دومنة وبركبه فيها -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #fbbf24;">
+        <div class="card-head">
+          <span class="step-label">  بلاير </span>
+          <span class="tag">بيلعب كتير </span>
+        </div>
+        <div class="photo-duo">
+          <div class="photo-frame zoomable" data-caption="شغال في البلياردو وواقف بثقة">
+            <img src="PXL_20251002_221320654.jpg" alt="بيلعب بلياردو" />
+            <span class="photo-badge">بلياردو 🎱</span>
+          </div>
+          <div class="photo-frame zoomable" data-caption="في الدومنة مبيعرفش يلعب وبركبه فيها كل مرة 😂">
+            <img src="PXL_20250222_220733678.jpg" alt="في الدومنة" />
+            <span class="photo-badge">الدومنة 🎲</span>
+          </div>
+        </div>
+        
+      </article>
+    </section>
+
+    <!-- 7. غني -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #22c55e;">
+        <div class="card-head">
+          <span class="step-label">  هوا غني بس مقرح </span>
+          <span class="tag">غني💸</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="أبو حمادة وهو ماسك الفلوس — غني ومقتدر">
+          <img src="PXL_20241109_132509612.jpg" alt="ماسك فلوس" />
+        </div>
+        <h2>  معاه فلوس بس اول 3 ايام في الشهر بس  </h2>
+      </article>
+    </section>
+
+    <!-- 8. بيهتم بالزرع -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #10b981;">
+        <div class="card-head">
+          <span class="step-label"> حنون وبيهتم بالزرع </span>
+          <span class="tag">بيهتم بالزرع 🌱</span>
+        </div>
+        <div class="photo-frame zoomable" data-caption="بيهتم بالزرع وبيسقيه في الغروب">
+          <img src="PXL_20240903_154553688.PORTRAIT.jpg" alt="بيسقي الزرع" />
+        </div>
+        <h2>بيهتم بالزرع وحنين</h2>
+      </article>
+    </section>
+
+    <!-- 9. بونص خفيف: رومانسي على الكبريت + صاحبه بتاع الفلانتين -->
+    <section class="stage compact">
+      <article class="card guide-card reveal" style="--card-color: #fb7185;">
+        <div class="card-head">
+          <span class="step-label">ملحوظة أخيرة — للجديدة</span>
+          <span class="tag">  بيعرف يحب والله يبخت اللي هتبقى من نصيبه </span>
+        </div>
+        <div class="photo-duo">
+          <div class="photo-frame zoomable" data-caption="رومانسية على ضوء عودين كبريت">
+            <img src="PXL_20240602_205702094.MP.jpg" alt="مولع كبريت" />
+            <span class="photo-badge">رومانسي 🕯️</span>
+          </div>
+          <div class="photo-frame zoomable" data-caption="صورة 14 فبراير — مقضي الفلانتين مع صاحبه لحد ما تيجي!">
+            <img src="PXL_20260214_120431225.jpg" alt="عيد الحب مع صاحبه" />
+          </div>
+        </div>
+      </article>
+    </section>
+
+
+    <section class="stage">
+      <div class="stage-decor">
+        <span class="decor-sticker" style="top: 4%; left: 3%; --rot: -12deg;">🎂</span>
+        <span class="decor-sticker" style="top: 6%; right: 3%; --rot: 14deg;">🕯️</span>
+        <span class="decor-sticker" style="bottom: 5%; left: 3%; --rot: 10deg;">🔥</span>
+        <span class="decor-sticker" style="bottom: 5%; right: 3%; --rot: -13deg;">😂</span>
+      </div>
+      <section class="finale-card reveal" id="finaleCard">
+        <div class="candle-avatar zoomable" data-caption="اطفي الشمع (الكبريت) واتمنى أمنية يا أبو حمادة 🎂">
+          <img src="PXL_20240602_205704467.jpg" alt="شموع أبو حمادة" />
+        </div>
+
+        <p class="wish-text">
+          يا رب يسطا تلاقي واحدة تحبها وتحبك وتحب أمك، وتكون طويلة 175 سم فما فوق، وتكون بتحب الكوارع وبتحب البط، وعينها ملونة، وبتعرف تعمل حاجات حلوة، وتبقى أحلى من الإكساية في نظرك.
+        </p>
+
+        <div class="age">24 سنة</div>
+        <h2>كل سنة وإنت طيب يا صاحبي! 🎂</h2>
+        <p class="sub">
+          سنة جديدة ورايقة عليك يا أبو حمادة... ربنا يرزقك باللي تريح قلبك وتكسر سلسلة الحظ ده.
+        </p>
+
+        <button class="btn-celebrate" type="button" onclick="launchConfetti()">🎉 فرقع الاحتفال يا أبو حمادة!</button>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Lightbox لتكبير أي صورة -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" type="button" onclick="closeLightbox()" aria-label="إغلاق">×</button>
+    <div class="lb-box" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ========= 1. إعدادات الأغنية (تبدأ من الثانية 10 + صوت هادي + تسريع خفيف + تكرار) ========= */
+    (function () {
+      const music = document.getElementById("bgMusic");
+      if (!music) return;
+
+      const START_AT = 10;   // بتعدي أول 10 ثواني
+      const VOLUME = 0.25;   // صوت في الخلفية (من 0 لـ 1 — تقدر تغيّره براحتك)
+      const SPEED = 1.15;    // تسريع خفيف (1.0 عادي — 1.15 أسرع شوية)
+
+      let started = false;
+
+      function applySettings() {
+        music.volume = VOLUME;
+        music.playbackRate = SPEED;
+      }
+
+      function jumpToStart() {
+        if (music.readyState >= 1 && music.currentTime < START_AT) {
+          try {
+            music.currentTime = START_AT;
+          } catch (_) {}
+        }
+      }
+
+      music.addEventListener("loadedmetadata", () => {
+        applySettings();
+        jumpToStart();
+      });
+
+      music.addEventListener("play", () => {
+        applySettings();
+        jumpToStart();
+      });
+
+      // لما تخلص ترجع للثانية 10 مش للصفر
+      music.addEventListener("ended", () => {
+        applySettings();
+        music.currentTime = START_AT;
+        music.play().catch(() => {});
+      });
+
+      function startMusic() {
+        if (started && !music.paused) return;
+        applySettings();
+        jumpToStart();
+        music.play().then(() => {
+          started = true;
+          applySettings();
+          jumpToStart();
+        }).catch(() => {});
+      }
+
+      startMusic();
+      ["click", "touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => {
+        window.addEventListener(ev, startMusic, { passive: true });
+      });
+    })();
+
+    /* ========= 2. شريط التقدم ========= */
+    const bar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const d = document.documentElement;
+      const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+
+    /* ========= 3. ظهور الكروت بالسكرول ========= */
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("hit");
+            if (entry.target.id === "finaleCard") {
+              launchConfetti();
+            }
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+
+    /* ========= 4. تكبير الصور ========= */
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".zoomable").forEach((el) => {
+      el.addEventListener("click", () => {
+        const img = el.tagName === "IMG" ? el : el.querySelector("img");
+        if (!img) return;
+        lbImg.src = img.getAttribute("src");
+        lbCap.textContent = el.dataset.caption || img.alt || "";
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* ========= 5. Confetti النهاية ========= */
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let parts = [];
+    let rafId = null;
+
+    function fitCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    fitCanvas();
+    window.addEventListener("resize", fitCanvas);
+
+    function launchConfetti() {
+      const colors = ["#fbbf24", "#f43f5e", "#34d399", "#38bdf8", "#a855f7", "#ffffff"];
+      for (let i = 0; i < 120; i++) {
+        parts.push({
+          x: window.innerWidth * (0.15 + Math.random() * 0.7),
+          y: window.innerHeight * 0.65,
+          vx: (Math.random() - 0.5) * 13,
+          vy: -(Math.random() * 13 + 6),
+          s: Math.random() * 7 + 4,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          r: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 12,
+          a: 1
+        });
+      }
+      if (!rafId) tick();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      parts.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.r += p.vr;
+        p.a -= 0.008;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.r * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.a);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+        ctx.restore();
+      });
+      parts = parts.filter((p) => p.a > 0 && p.y < canvas.height + 30);
+      if (parts.length) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        rafId = null;
+      }
+    }
+  </script>
+</body>
+</html>
