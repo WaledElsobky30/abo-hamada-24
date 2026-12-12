@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحويل موقع أبو حمادة لفيديو 🎬</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 55%), #080a10;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 60px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+    h1 { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    .sub { color: #94a3b8; font-size: 14px; margin-bottom: 18px; line-height: 1.7; }
+    .controls {
+      background: #121624;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .opt-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-btn.active {
+      background: #fbbf24;
+      color: #090b10;
+      border-color: #fbbf24;
+    }
+    .start-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090b10;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(251, 191, 36, 0.28);
+    }
+    .start-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .progress-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+    .progress-wrap.show { display: block; }
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f43f5e, #fbbf24, #34d399);
+      transition: width 0.1s linear;
+    }
+    .status { font-size: 13.5px; font-weight: 700; color: #fde68a; }
+    .preview-box {
+      background: #0d111d;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      background: #080a10;
+      display: block;
+    }
+    .result-box {
+      display: none;
+      background: rgba(16, 42, 36, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .result-box.show { display: block; }
+    .result-box video {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 14px;
+      margin: 10px auto;
+      display: block;
+    }
+    .dl-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #34d399;
+      color: #052e16;
+      font-weight: 900;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #94a3b8;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>🎬 استوديو فيديو أبو حمادة</h1>
+    <p class="sub">
+      هيسجللك الموقع وهو نازل بسلاسة بمقاس فيسبوك وريلز (9:16) مع الأغنية (من الثانية 10 + تسريع خفيف) ويحمّلهولك فيديو جاهز للنشر!
+    </p>
+
+    <div class="controls">
+      <div class="row" id="durRow">
+        <button class="opt-btn" type="button" data-sec="48">سريع (48 ثانية)</button>
+        <button class="opt-btn active" type="button" data-sec="68">مظبوط للقراءة (68 ثانية)</button>
+        <button class="opt-btn" type="button" data-sec="88">هادي (88 ثانية)</button>
+      </div>
+      <button class="start-btn" id="startBtn" type="button">🎬 ابدأ تسجيل وتحميل الفيديو</button>
+
+      <div class="progress-wrap" id="progWrap">
+        <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+        <div class="status" id="statusTxt">جاري التجهيز...</div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div style="font-weight:900; font-size:17px; color:#a7f3d0;">✅ الفيديو جاهز للفيسبوك والواتساب!</div>
+      <video id="outVideo" controls playsinline></video>
+      <a class="dl-link" id="dlLink" download="abo-hamada-24.mp4">⬇️ تحميل الفيديو تاني</a>
+    </div>
+
+    <div class="preview-box">
+      <canvas id="stageCanvas" width="720" height="1280"></canvas>
+    </div>
+
+    <a class="back-link" href="./">← رجوع للموقع الأصلي</a>
+  </div>
+
+  <script>
+    const W = 720;
+    const H = 1280;
+    const PAD_X = 36;
+    const CARD_W = W - PAD_X * 2;
+    const AUDIO_FILE = "HUDA EL MUFTI.mp3";
+    const AUDIO_START = 10;
+    const AUDIO_SPEED = 1.15;
+    const AUDIO_VOL = 0.32;
+
+    const canvas = document.getElementById("stageCanvas");
+    const ctx = canvas.getContext("2d");
+    const startBtn = document.getElementById("startBtn");
+    const progWrap = document.getElementById("progWrap");
+    const barFill = document.getElementById("barFill");
+    const statusTxt = document.getElementById("statusTxt");
+    const resultBox = document.getElementById("resultBox");
+    const outVideo = document.getElementById("outVideo");
+    const dlLink = document.getElementById("dlLink");
+
+    let selectedDuration = 68;
+    document.querySelectorAll(".opt-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".opt-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        selectedDuration = Number(b.dataset.sec);
+      });
+    });
+
+    /* ========= كل محتوى الموقع بالظبط زي index.html ========= */
+    const ITEMS = [
+      {
+        type: "hero",
+        pill: "كرفتلي عشان زنجي علشان زنجي",
+        title: "أبو حمادة الغالي",
+        highlight: "اللي كل فترة بيحب من تاني",
+        sub: "هتظبط بس الصبر الخير جاي بس الصبر",
+        cue: "مراحل الحب الخمسة ↓",
+        orbits: [
+          "FB_IMG_1732438252550.jpg",
+          "PXL_20250310_145210831.jpg",
+          "PXL_20240413_161519723.jpg",
+          "PXL_20251009_145026706.jpg"
+        ]
+      },
+      {
+        type: "card", color: "#f43f5e",
+        label: "الحب الأول اسماك سمير", tag: "أم حمادة",
+        img: "PXL_20240622_161912522.PORTRAIT.jpg",
+        title: "فترة أم حمادة",
+        text: "انا حبيتك وجرحتيني انا خونتك لكن سبتيني"
+      },
+      {
+        type: "card", slap: true, color: "#f43f5e",
+        label: "اول نطرة", tag: "اتجوزت",
+        img: "FB_IMG_1731158400773.jpg", contain: true,
+        title: "أم حمادة اتجوزت!",
+        text: "يلا اهي ذكريات ما بلاش من تحت يا حوده حرانه لابس البرمود"
+      },
+      {
+        type: "card", color: "#ec4899",
+        label: "الحب الحب", tag: "الإكساية",
+        img: "PXL_20260226_222344650.jpg",
+        title: "فترة الإكساية",
+        text: "ياما حبينا ناس واتبعبصنا وياريتنا ما ليهم عرصنا شراميط في الطين دفنو راسنا",
+        quote: "\"عشان بيحبني هعمل في أمه اللي أنا عايزاه\""
+      },
+      {
+        type: "card", slap: true, color: "#f43f5e",
+        label: "تاني برضو", tag: "😭😭😭😭😭",
+        img: "COLOR_POP.jpg",
+        title: "الإكساية اتخطبت يا عيني!",
+        text: "اختفت اختفت تاني اصل مينفعش تختفي طب ظهرت ليه طالما عايزه تختفي"
+      },
+      {
+        type: "card", color: "#a855f7",
+        label: "شلمندي", tag: "أوفيشيال",
+        img: "PXL_20241004_183726910.MP.jpg",
+        title: "الاوفي الصغير ابو قلب كبير",
+        text: "قولتله يا صدقني يا توته طيزك احلى حدوته قولتله اعمل حركات خولنه تطلع عضلات بهبتله صدقته",
+        note: "دي لما شوفتها وقولتله صدقني يا مستر طيزك احلى من الشستر"
+      },
+      {
+        type: "card", slap: true, color: "#f43f5e",
+        label: "عندي احساس وحش", tag: "المصير المحتوم",
+        img: "FB_IMG_1727010069392.jpg", contain: true,
+        title: "أنت هتتجوزها في الآخر!",
+        text: "مهما نهرب منها ونقول لأ... بحظك ده شكلك في الآخر هتلبس فيها وتتجوزها 😂"
+      },
+      {
+        type: "card", color: "#38bdf8",
+        label: "القبطان", tag: "ما طولتش دي",
+        img: "PXL_20240927_152652984.jpg",
+        title: "فترة التالتة",
+        text: "كنت مستنيها ترسي على بر... بس واضح إن القبطان كان أسرع منك في الملاحة."
+      },
+      {
+        type: "card", slap: true, color: "#f43f5e",
+        label: "مش نصيبك", tag: "ما راحتش بعيد في بيتها برضو",
+        img: "PXL_20250917_101955636.jpg",
+        title: "شلمندي راح الامارات",
+        text: "عادي مش احسن من اللي راح"
+      },
+      {
+        type: "card", color: "#fbbf24",
+        label: "لا المرادي هتظبط", tag: "الكتكوت المقلبظ",
+        img: "PXL_20250303_214533656.jpg",
+        title: "الكتكوت المقلبظ",
+        text: "خلاص هنفرح وضحكت والدنيا ضحكت بس ليه يعني الروشين ملو البلد يا صاحبي"
+      },
+      {
+        type: "card", slap: true, color: "#f43f5e",
+        label: "لا لا جديده دي", tag: "ملهاش فيك شكلها",
+        img: "PXL_20241223_221519026.jpg",
+        title: "يا لك من عاهره لعينة احب ذلك"
+      },
+      {
+        type: "divider",
+        pill: "دلوقتي بقا متاح اللي حابب يعرف تفاصيل",
+        title: "اللعين اللي بيعمل واحد متين بيجيب كباب وسمين بيعمل ومش فارقة معاه مين بيدي شمال ويمين بيشقلب الحمام واقولك الكلام وبيحطه من قدام بكل دقة واهتمام"
+      },
+      {
+        type: "card", guide: true, color: "#34d399",
+        label: "الشخصية الاولى", tag: "الشيخ ابوحمادة",
+        img: "PXL_20250328_012620775.jpg",
+        title: "الشيخ ابوحمادة لو عندي بنت هجوزهاله",
+        text: "زي ما انتو شايفين محتشم ومتبرقع وبيخطب في الناس بالباطل"
+      },
+      {
+        type: "card", guide: true, color: "#a855f7",
+        label: "مثقف", tag: "ثقافة واطلاع 📚",
+        img: "PXL_20240614_150403697.MP.jpg",
+        title: "الراجل المثقف",
+        text: "قرا حاجات كتير قرا كتاب تحصين المسلم وبيقرا روايات كتير برضو بس ناسيها"
+      },
+      {
+        type: "card", guide: true, color: "#38bdf8",
+        label: "عامل فيها عامل فيها", tag: "مدعي",
+        duo: [
+          { src: "PXL_20240819_033731751.PORTRAIT.jpg", badge: "برشلونة ⚽" },
+          { src: "PXL_20240413_161519723.jpg", badge: "مدّعي الوسامة 😂" }
+        ],
+        title: "بيشجع برشلونة، بيروح الجيم، ومدّعي الوسامة",
+        text: "بيشجع برشلونة مبيعرفش يلعب كورة فاكر نفسه بيعرف يلعب بيروح الجيم مفيش حاجه بيلعبها الا لما حط عليه فيها"
+      },
+      {
+        type: "card", guide: true, color: "#f43f5e",
+        label: "الشقي", tag: "الشقي 🕶️",
+        img: "PXL_20240215_143606849.MP.jpg",
+        title: "شقي حبتين يعني عمل حاجات وسخه كتير وهوا صغير وهوا كبير برضو"
+      },
+      {
+        type: "card", guide: true, color: "#f97316",
+        label: "فاكر لما", tag: "بتاع القوالح 🔥",
+        duo: [
+          { src: "PXL_20240413_154928234.jpg", badge: "القوالح 🌽" },
+          { src: "PXL_20260403_195701772.jpg", badge: "التوليع 🔥" }
+        ],
+        title: "احسن واحد بيولع في المنطقة",
+        text: "بس مش بيروق"
+      },
+      {
+        type: "card", guide: true, color: "#fbbf24",
+        label: "بلاير", tag: "بيلعب كتير",
+        duo: [
+          { src: "PXL_20251002_221320654.jpg", badge: "بلياردو 🎱" },
+          { src: "PXL_20250222_220733678.jpg", badge: "الدومنة 🎲" }
+        ]
+      },
+      {
+        type: "card", guide: true, color: "#22c55e",
+        label: "هوا غني بس مقرح", tag: "غني💸",
+        img: "PXL_20241109_132509612.jpg",
+        title: "معاه فلوس بس اول 3 ايام في الشهر بس"
+      },
+      {
+        type: "card", guide: true, color: "#10b981",
+        label: "حنون وبيهتم بالزرع", tag: "بيهتم بالزرع 🌱",
+        img: "PXL_20240903_154553688.PORTRAIT.jpg",
+        title: "بيهتم بالزرع وحنين"
+      },
+      {
+        type: "card", guide: true, color: "#fb7185",
+        label: "ملحوظة أخيرة — للجديدة", tag: "بيعرف يحب والله",
+        duo: [
+          { src: "PXL_20240602_205702094.MP.jpg", badge: "رومانسي 🕯️" },
+          { src: "PXL_20260214_120431225.jpg", badge: "" }
+        ]
+      },
+      {
+        type: "finale",
+        avatar: "PXL_20240602_205704467.jpg",
+        wish: "يا رب يسطا تلاقي واحدة تحبها وتحبك وتحب أمك، وتكون طويلة 175 سم فما فوق، وتكون بتحب الكوارع وبتحب البط، وعينها ملونة، وبتعرف تعمل حاجات حلوة، وتبقى أحلى من الإكساية في نظرك.",
+        age: "24 سنة",
+        title: "كل سنة وإنت طيب يا صاحبي! 🎂",
+        sub: "سنة جديدة ورايقة عليك يا أبو حمادة... ربنا يرزقك باللي تريح قلبك وتكسر سلسلة الحظ ده."
+      }
+    ];
+
+    /* ========= أدوات الرسم ========= */
+    function roundRectPath(c, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rr, y);
+      c.arcTo(x + w, y, x + w, y + h, rr);
+      c.arcTo(x + w, y + h, x, y + h, rr);
+      c.arcTo(x, y + h, x, y, rr);
+      c.arcTo(x, y, x + w, y, rr);
+      c.closePath();
+    }
+
+    function wrapLines(text, maxW, font) {
+      if (!text) return [];
+      ctx.font = font;
+      const words = text.trim().split(/\s+/);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function drawImageCover(img, x, y, w, h, radius, contain) {
+      ctx.save();
+      roundRectPath(ctx, x, y, w, h, radius);
+      ctx.clip();
+      ctx.fillStyle = "#070910";
+      ctx.fillRect(x, y, w, h);
+
+      if (img && img.naturalWidth) {
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const scale = contain ? Math.min(w / iw, h / ih) : Math.max(w / iw, h / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = x + (w - dw) / 2;
+        const dy = contain ? y + (h - dh) / 2 : y + (h - dh) * 0.22;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+      ctx.restore();
+      ctx.strokeStyle = "rgba(255,255,255,0.1)";
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, x, y, w, h, radius);
+      ctx.stroke();
+    }
+
+    function drawPill(text, x, y, bg, border, fg, align = "center") {
+      ctx.save();
+      ctx.font = "800 19px Cairo";
+      const tw = ctx.measureText(text).width;
+      const pw = tw + 34;
+      const ph = 38;
+      let px = x - pw / 2;
+      if (align === "right") px = x - pw;
+      if (align === "left") px = x;
+
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, px, y, pw, ph, 999);
+      ctx.fill();
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = fg;
+      ctx.direction = "rtl";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, px + pw / 2, y + ph / 2 + 1);
+      ctx.restore();
+      return ph;
+    }
+
+    /* ========= حساب ارتفاع وتخطيط كل كارت بدقة ========= */
+    let layout = [];
+    let totalHeight = 0;
+
+    function computeLayout() {
+      layout = [];
+      let y = 0;
+      const innerW = CARD_W - 48;
+
+      for (const item of ITEMS) {
+        if (item.type === "hero") {
+          const h = H;
+          layout.push({ item, y, h });
+          y += h + 30;
+        } else if (item.type === "divider") {
+          const titleLines = wrapLines(item.title, innerW - 10, "900 28px Cairo");
+          const h = 44 + 48 + titleLines.length * 46 + 44;
+          layout.push({ item, y, h, titleLines });
+          y += h + 56;
+        } else if (item.type === "finale") {
+          const wishLines = wrapLines(item.wish, innerW - 36, "700 22px Cairo");
+          const subLines = wrapLines(item.sub, innerW - 16, "700 21px Cairo");
+          const h = 42 + 166 + 24 + (wishLines.length * 36 + 38) + 26 + 76 + 52 + subLines.length * 34 + 44;
+          layout.push({ item, y, h, wishLines, subLines });
+          y += h + 120;
+        } else {
+          // regular / slap / guide card
+          let ch = 26 + 42 + 18; // top pad + head + gap
+          const photoH = item.duo ? 360 : 480;
+          ch += photoH;
+
+          const titleLines = item.title ? wrapLines(item.title, innerW, "900 29px Cairo") : [];
+          const textLines = item.text ? wrapLines(item.text, innerW, "600 22px Cairo") : [];
+          const quoteLines = item.quote ? wrapLines(item.quote, innerW - 32, "800 21px Cairo") : [];
+          const noteLines = item.note ? wrapLines(item.note, innerW - 32, "700 20px Cairo") : [];
+
+          if (titleLines.length) ch += 22 + titleLines.length * 42;
+          if (textLines.length) ch += 12 + textLines.length * 36;
+          if (quoteLines.length) ch += 16 + quoteLines.length * 34 + 24;
+          if (noteLines.length) ch += 16 + noteLines.length * 32 + 24;
+          ch += 28;
+
+          layout.push({ item, y, h: ch, photoH, titleLines, textLines, quoteLines, noteLines });
+          y += ch + 52;
+        }
+      }
+      totalHeight = y;
+    }
+
+    /* ========= تحميل كل الصور ========= */
+    const images = {};
+    async function loadAllImages() {
+      const urls = new Set();
+      for (const it of ITEMS) {
+        if (it.img) urls.add(it.img);
+        if (it.avatar) urls.add(it.avatar);
+        if (it.orbits) it.orbits.forEach((u) => urls.add(u));
+        if (it.duo) it.duo.forEach((d) => urls.add(d.src));
+      }
+      const list = [...urls];
+      let done = 0;
+      await Promise.all(list.map((src) => new Promise((res) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => { images[src] = img; done++; res(); };
+        img.onerror = () => { done++; res(); };
+        img.src = src;
+      })));
+    }
+
+    /* ========= Confetti للنهاية ========= */
+    const confetti = [];
+    function initConfetti() {
+      confetti.length = 0;
+      const colors = ["#fbbf24", "#f43f5e", "#34d399", "#38bdf8", "#a855f7", "#ffffff"];
+      for (let i = 0; i < 95; i++) {
+        confetti.push({
+          x: Math.random() * W,
+          y: -Math.random() * H,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.8 + Math.random() * 4.2,
+          s: 7 + Math.random() * 8,
+          c: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.16
+        });
+      }
+    }
+
+    /* ========= رسم فريم واحد عند scrollY ووقت t ========= */
+    function renderFrame(scrollY, tSec, progress, showConfetti) {
+      ctx.direction = "rtl";
+
+      // خلفية داكنة فخمة مع توهجات
+      ctx.fillStyle = "#080a10";
+      ctx.fillRect(0, 0, W, H);
+
+      const g1 = ctx.createRadialGradient(W * 0.5, 0, 20, W * 0.5, 0, 560);
+      g1.addColorStop(0, "rgba(251, 191, 36, 0.16)");
+      g1.addColorStop(1, "rgba(251, 191, 36, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W * 0.9, H * 0.45, 20, W * 0.9, H * 0.45, 420);
+      g2.addColorStop(0, "rgba(244, 63, 94, 0.11)");
+      g2.addColorStop(1, "rgba(244, 63, 94, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      const g3 = ctx.createRadialGradient(W * 0.1, H * 0.8, 20, W * 0.1, H * 0.8, 420);
+      g3.addColorStop(0, "rgba(56, 189, 248, 0.1)");
+      g3.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = g3;
+      ctx.fillRect(0, 0, W, H);
+
+      // رسم الكروت الظاهرة فقط
+      for (const box of layout) {
+        const sy = box.y - scrollY;
+        if (sy + box.h < -80 || sy > H + 80) continue;
+        const item = box.item;
+
+        if (item.type === "hero") {
+          drawHero(item, sy, box.h, tSec);
+        } else if (item.type === "divider") {
+          drawDivider(box, sy);
+        } else if (item.type === "finale") {
+          drawFinale(box, sy);
+        } else {
+          drawCard(box, sy);
+        }
+      }
+
+      // Confetti في آخر الفيديو
+      if (showConfetti) {
+        for (const p of confetti) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62);
+          ctx.restore();
+        }
+      }
+
+      // شريط التقدم فوق
+      const barGrad = ctx.createLinearGradient(0, 0, W, 0);
+      barGrad.addColorStop(0, "#34d399");
+      barGrad.addColorStop(0.5, "#fbbf24");
+      barGrad.addColorStop(1, "#f43f5e");
+      ctx.fillStyle = barGrad;
+      const bw = W * progress;
+      ctx.fillRect(W - bw, 0, bw, 6);
+    }
+
+    function drawHero(item, sy, sh, tSec) {
+      const floatY = (offset) => Math.sin(tSec * 2 + offset) * 8;
+      const orbits = [
+        { x: W - 156, y: sy + 95 + floatY(0), rot: 0.14, src: item.orbits[0] },
+        { x: 46, y: sy + 110 + floatY(1.4), rot: -0.16, src: item.orbits[1] },
+        { x: W - 156, y: sy + sh - 235 + floatY(2.2), rot: -0.12, src: item.orbits[2] },
+        { x: 46, y: sy + sh - 220 + floatY(0.8), rot: 0.14, src: item.orbits[3] }
+      ];
+
+      for (const o of orbits) {
+        ctx.save();
+        ctx.translate(o.x + 55, o.y + 55);
+        ctx.rotate(o.rot);
+        drawImageCover(images[o.src], -55, -55, 110, 110, 22, false);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.lineWidth = 3;
+        roundRectPath(ctx, -55, -55, 110, 110, 22);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // استيكرات
+      ctx.font = "44px Cairo";
+      ctx.textAlign = "center";
+      ctx.fillText("😂", W - 210, sy + 275 + floatY(0.5));
+      ctx.fillText("🔥", 210, sy + 270 + floatY(1.8));
+      ctx.fillText("💘", W - 210, sy + sh - 275 + floatY(1.1));
+      ctx.fillText("🎂", 210, sy + sh - 265 + floatY(2.4));
+
+      // كارت البداية في النص
+      const cy = sy + sh / 2 - 205;
+      const ch = 400;
+      const cardGrad = ctx.createLinearGradient(0, cy, 0, cy + ch);
+      cardGrad.addColorStop(0, "rgba(18, 22, 36, 0.94)");
+      cardGrad.addColorStop(1, "rgba(11, 14, 24, 0.96)");
+      ctx.fillStyle = cardGrad;
+      roundRectPath(ctx, PAD_X, cy, CARD_W, ch, 34);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.42)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawPill(item.pill, W / 2, cy + 44, "rgba(251,191,36,0.14)", "rgba(251,191,36,0.38)", "#fde68a", "center");
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 54px Cairo";
+      ctx.fillText(item.title, W / 2, cy + 168);
+
+      const tg = ctx.createLinearGradient(W * 0.2, 0, W * 0.8, 0);
+      tg.addColorStop(0, "#fb7185");
+      tg.addColorStop(1, "#fbbf24");
+      ctx.fillStyle = tg;
+      ctx.font = "900 34px Cairo";
+      ctx.fillText(item.highlight, W / 2, cy + 232);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "700 24px Cairo";
+      ctx.fillText(item.sub, W / 2, cy + 312);
+
+      // سهم لتحت
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "800 22px Cairo";
+      ctx.fillText(item.cue, W / 2, cy + ch + 52 + Math.sin(tSec * 3.5) * 6);
+    }
+
+    function drawDivider(box, sy) {
+      const { item, h, titleLines } = box;
+      const grad = ctx.createLinearGradient(0, sy, W, sy + h);
+      grad.addColorStop(0, "#101f2e");
+      grad.addColorStop(1, "#111523");
+      ctx.fillStyle = grad;
+      roundRectPath(ctx, PAD_X, sy, CARD_W, h, 30);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // شريط علوي
+      ctx.fillStyle = "#38bdf8";
+      roundRectPath(ctx, PAD_X + 20, sy, CARD_W - 40, 5, 3);
+      ctx.fill();
+
+      drawPill(item.pill, W / 2, sy + 32, "rgba(56,189,248,0.16)", "rgba(56,189,248,0.4)", "#bae6fd", "center");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 28px Cairo";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      let ty = sy + 116;
+      for (const ln of titleLines) {
+        ctx.fillText(ln, W / 2, ty);
+        ty += 46;
+      }
+    }
+
+    function drawCard(box, sy) {
+      const { item, h, photoH, titleLines, textLines, quoteLines, noteLines } = box;
+      const pad = 24;
+      const x = PAD_X;
+      const w = CARD_W;
+
+      // خلفية الكارت
+      const bg = ctx.createLinearGradient(0, sy, 0, sy + h);
+      if (item.slap) {
+        bg.addColorStop(0, "#24101c");
+        bg.addColorStop(1, "#121624");
+      } else if (item.guide) {
+        bg.addColorStop(0, "#101926");
+        bg.addColorStop(1, "#121624");
+      } else {
+        bg.addColorStop(0, "#141929");
+        bg.addColorStop(1, "#101421");
+      }
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, x, sy, w, h, 28);
+      ctx.fill();
+
+      ctx.strokeStyle = item.slap ? "rgba(244,63,94,0.42)" : "rgba(255,255,255,0.1)";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // شريط علوي ملون
+      ctx.fillStyle = item.color || "#f43f5e";
+      roundRectPath(ctx, x + 22, sy, w - 44, 5, 3);
+      ctx.fill();
+
+      // الهيدر
+      ctx.font = "800 19px Cairo";
+      ctx.fillStyle = item.slap ? "#fda4af" : "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.label || "", x + w - pad, sy + 46);
+
+      if (item.tag) {
+        drawPill(
+          item.tag,
+          x + pad,
+          sy + 27,
+          item.slap ? "rgba(244,63,94,0.22)" : "rgba(255,255,255,0.08)",
+          item.slap ? "rgba(244,63,94,0.45)" : "rgba(255,255,255,0.16)",
+          item.slap ? "#ffe4e6" : "#f8fafc",
+          "left"
+        );
+      }
+
+      // الصور
+      let curY = sy + 82;
+      if (item.duo) {
+        const gap = 14;
+        const fw = (w - pad * 2 - gap) / 2;
+        const leftX = x + pad;
+        const rightX = x + pad + fw + gap;
+        // في RTL الأولى على اليمين والثانية على الشمال
+        drawImageCover(images[item.duo[0].src], rightX, curY, fw, photoH, 20, false);
+        drawImageCover(images[item.duo[1].src], leftX, curY, fw, photoH, 20, false);
+
+        if (item.duo[0].badge) {
+          drawPill(item.duo[0].badge, rightX + fw - 10, curY + photoH - 48, "rgba(8,10,16,0.82)", "rgba(255,255,255,0.18)", "#fde68a", "right");
+        }
+        if (item.duo[1].badge) {
+          drawPill(item.duo[1].badge, leftX + fw - 10, curY + photoH - 48, "rgba(8,10,16,0.82)", "rgba(255,255,255,0.18)", "#fde68a", "right");
+        }
+      } else if (item.img) {
+        drawImageCover(images[item.img], x + pad, curY, w - pad * 2, photoH, 20, !!item.contain);
+      }
+      curY += photoH;
+
+      // النصوص
+      ctx.textAlign = "right";
+      ctx.textBaseline = "alphabetic";
+      const rightEdge = x + w - pad;
+
+      if (titleLines.length) {
+        curY += 38;
+        ctx.font = "900 29px Cairo";
+        ctx.fillStyle = item.slap ? "#ffe4e6" : "#ffffff";
+        for (const ln of titleLines) {
+          ctx.fillText(ln, rightEdge, curY);
+          curY += 42;
+        }
+        curY -= 16;
+      }
+
+      if (textLines.length) {
+        curY += 30;
+        ctx.font = "600 22px Cairo";
+        ctx.fillStyle = "#cbd5e1";
+        for (const ln of textLines) {
+          ctx.fillText(ln, rightEdge, curY);
+          curY += 36;
+        }
+        curY -= 18;
+      }
+
+      if (quoteLines.length) {
+        curY += 18;
+        const qh = quoteLines.length * 34 + 24;
+        ctx.fillStyle = "rgba(236, 72, 153, 0.13)";
+        roundRectPath(ctx, x + pad, curY, w - pad * 2, qh, 16);
+        ctx.fill();
+        ctx.fillStyle = "#ec4899";
+        ctx.fillRect(x + w - pad - 5, curY + 6, 5, qh - 12);
+
+        ctx.font = "800 21px Cairo";
+        ctx.fillStyle = "#fbcfe8";
+        let qy = curY + 34;
+        for (const ln of quoteLines) {
+          ctx.fillText(ln, rightEdge - 18, qy);
+          qy += 34;
+        }
+        curY += qh;
+      }
+
+      if (noteLines.length) {
+        curY += 18;
+        const nh = noteLines.length * 32 + 24;
+        ctx.fillStyle = "rgba(251, 191, 36, 0.1)";
+        roundRectPath(ctx, x + pad, curY, w - pad * 2, nh, 16);
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(x + w - pad - 5, curY + 6, 5, nh - 12);
+
+        ctx.font = "700 20px Cairo";
+        ctx.fillStyle = "#fde68a";
+        let ny = curY + 32;
+        for (const ln of noteLines) {
+          ctx.fillText(ln, rightEdge - 18, ny);
+          ny += 32;
+        }
+      }
+    }
+
+    function drawFinale(box, sy) {
+      const { item, h, wishLines, subLines } = box;
+      const x = PAD_X;
+      const w = CARD_W;
+      const grad = ctx.createLinearGradient(0, sy, W, sy + h);
+      grad.addColorStop(0, "#0f2922");
+      grad.addColorStop(1, "#0d1b2a");
+      ctx.fillStyle = grad;
+      roundRectPath(ctx, x, sy, w, h, 32);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#34d399";
+      roundRectPath(ctx, x + 24, sy, w - 48, 5, 3);
+      ctx.fill();
+
+      // صورة الشموع دائرية
+      const avSize = 156;
+      const avX = W / 2 - avSize / 2;
+      const avY = sy + 42;
+      drawImageCover(images[item.avatar], avX, avY, avSize, avSize, avSize / 2, false);
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(W / 2, avY + avSize / 2, avSize / 2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // صندوق الدعوة
+      let curY = avY + avSize + 28;
+      const wh = wishLines.length * 36 + 38;
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      roundRectPath(ctx, x + 24, curY, w - 48, wh, 20);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.28)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = "700 22px Cairo";
+      ctx.fillStyle = "#f1f5f9";
+      let wy = curY + 42;
+      for (const ln of wishLines) {
+        ctx.fillText(ln, W / 2, wy);
+        wy += 36;
+      }
+
+      curY += wh + 74;
+      ctx.font = "900 74px Cairo";
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(item.age, W / 2, curY);
+
+      curY += 54;
+      ctx.font = "900 36px Cairo";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(item.title, W / 2, curY);
+
+      curY += 42;
+      ctx.font = "700 21px Cairo";
+      ctx.fillStyle = "#a7f3d0";
+      for (const ln of subLines) {
+        ctx.fillText(ln, W / 2, curY);
+        curY += 34;
+      }
+    }
+
+    /* ========= اختيار أفضل صيغة فيديو (MP4 للفيس والواتس) ========= */
+    function pickMimeType() {
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+        { mime: "video/mp4;codecs=avc1,mp4a.40.2", ext: "mp4" },
+        { mime: "video/mp4", ext: "mp4" },
+        { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+        { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+        { mime: "video/webm", ext: "webm" }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) {
+          return c;
+        }
+      }
+      return { mime: "", ext: "webm" };
+    }
+
+    /* ========= رسم المعاينة الأولى ========= */
+    (async () => {
+      await document.fonts.ready;
+      await loadAllImages();
+      computeLayout();
+      initConfetti();
+      renderFrame(0, 0, 0, false);
+    })();
+
+    /* ========= التسجيل الفعلي مع الأغنية ========= */
+    startBtn.addEventListener("click", async () => {
+      startBtn.disabled = true;
+      resultBox.classList.remove("show");
+      progWrap.classList.add("show");
+      barFill.style.width = "0%";
+      statusTxt.textContent = "جاري تجهيز الصور والأغنية...";
+
+      try {
+        await document.fonts.ready;
+        await loadAllImages();
+        computeLayout();
+        initConfetti();
+
+        const totalSec = selectedDuration;
+        const holdStart = 2.6;   // ثبات على البداية
+        const holdEnd = 5.0;     // ثبات على النهاية مع الكونفيتي
+        const scrollSec = Math.max(10, totalSec - holdStart - holdEnd);
+        const maxScroll = Math.max(0, totalHeight - H);
+
+        // تجهيز الصوت من الثانية 10 + تسريع 1.15x + تكرار
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioDest = audioCtx.createMediaStreamDestination();
+        let srcNode = null;
+        let gainNode = null;
+
+        try {
+          const resp = await fetch(encodeURI(AUDIO_FILE));
+          if (resp.ok) {
+            const arr = await resp.arrayBuffer();
+            const audioBuf = await audioCtx.decodeAudioData(arr);
+            srcNode = audioCtx.createBufferSource();
+            srcNode.buffer = audioBuf;
+            srcNode.playbackRate.value = AUDIO_SPEED;
+            srcNode.loop = true;
+            srcNode.loopStart = Math.min(AUDIO_START, Math.max(0, audioBuf.duration - 2));
+            srcNode.loopEnd = audioBuf.duration;
+
+            gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(AUDIO_VOL, audioCtx.currentTime);
+            // fade out ناعم آخر ثانيتين
+            gainNode.gain.setValueAtTime(AUDIO_VOL, audioCtx.currentTime + totalSec - 2.2);
+            gainNode.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + totalSec);
+
+            srcNode.connect(gainNode);
+            gainNode.connect(audioDest);
+            gainNode.connect(audioCtx.destination); // عشان تسمعه وإنت بتسجل
+          }
+        } catch (e) {
+          console.warn("Audio skipped:", e);
+        }
+
+        const videoStream = canvas.captureStream(30);
+        const combinedTracks = [...videoStream.getVideoTracks()];
+        if (srcNode) {
+          combinedTracks.push(...audioDest.stream.getAudioTracks());
+        }
+        const combinedStream = new MediaStream(combinedTracks);
+
+        const picked = pickMimeType();
+        const opts = picked.mime
+          ? { mimeType: picked.mime, videoBitsPerSecond: 4_500_000, audioBitsPerSecond: 128_000 }
+          : { videoBitsPerSecond: 4_500_000 };
+
+        const recorder = new MediaRecorder(combinedStream, opts);
+        const chunks = [];
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const donePromise = new Promise((resolve) => {
+          recorder.onstop = resolve;
+        });
+
+        recorder.start(250);
+        if (srcNode) srcNode.start(0, AUDIO_START);
+
+        const t0 = performance.now();
+        await new Promise((resolve) => {
+          function step(now) {
+            const elapsed = (now - t0) / 1000;
+            const pct = Math.min(1, elapsed / totalSec);
+            barFill.style.width = (pct * 100).toFixed(1) + "%";
+            statusTxt.textContent = `🎬 جاري التسجيل... ${Math.round(pct * 100)}% (${Math.min(totalSec, Math.floor(elapsed))} / ${totalSec} ثانية) — سيب الصفحة مفتوحة`;
+
+            let scrollY = 0;
+            if (elapsed <= holdStart) {
+              scrollY = 0;
+            } else if (elapsed < holdStart + scrollSec) {
+              const p = (elapsed - holdStart) / scrollSec;
+              // حركة ناعمة جداً في البداية والنهاية
+              const eased = p < 0.04
+                ? (p / 0.04) * (p / 0.04) * 0.04
+                : p > 0.96
+                  ? 1 - ((1 - p) / 0.04) * ((1 - p) / 0.04) * 0.04
+                  : p;
+              scrollY = eased * maxScroll;
+            } else {
+              scrollY = maxScroll;
+            }
+
+            const showConfetti = elapsed >= holdStart + scrollSec - 1.2;
+            renderFrame(scrollY, elapsed, pct, showConfetti);
+
+            if (elapsed < totalSec) {
+              requestAnimationFrame(step);
+            } else {
+              resolve();
+            }
+          }
+          requestAnimationFrame(step);
+        });
+
+        if (srcNode) {
+          try { srcNode.stop(); } catch (_) {}
+        }
+        recorder.stop();
+        await donePromise;
+        audioCtx.close().catch(() => {});
+
+        const blob = new Blob(chunks, { type: picked.mime || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const fileName = `abo-hamada-24.${picked.ext}`;
+
+        outVideo.src = url;
+        dlLink.href = url;
+        dlLink.download = fileName;
+        resultBox.classList.add("show");
+        statusTxt.textContent = `✅ تم! جاري تحميل ${fileName} (${(blob.size / 1024 / 1024).toFixed(1)} MB)`;
+
+        // تحميل تلقائي
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        statusTxt.textContent = "❌ حصل خطأ أثناء التسجيل: " + err.message;
+      } finally {
+        startBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
